@@ -7,7 +7,7 @@ The Blueprint uses one free Docker web service. The interface and API share one 
 1. Connect the GitHub repository in Render and choose **New > Blueprint**.
 2. Select the deployment branch and review `render.yaml`. Confirm the plan is **Free** and there is no disk or paid resource.
 3. Deploy and copy the service's HTTPS `onrender.com` origin.
-4. Set `TRADEX_SERVICE_ORIGIN` to that exact origin in the connected TRADEX Site's environment and redeploy the Site. The Site's D1 database stores encrypted SQLite snapshots.
+4. Retrieve the public key from the service's `/api/storage-key` endpoint. Set `TRADEX_SERVICE_PUBLIC_KEY` to that key in the connected TRADEX Site's environment and redeploy the Site. The Site's D1 database stores encrypted SQLite snapshots.
 5. Open the Render URL. The generated `TRADEX_JWT_SECRET` must remain stable across restarts. Back it up securely because it also derives the snapshot encryption key.
 
 This configuration supports one application instance. Snapshots are limited to 4 MB compressed. The API returns a storage error if a change cannot be persisted. Keep the Site and its D1 database available.
