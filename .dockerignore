@@ -1,0 +1,16 @@
+**/.env
+**/.env.*
+**/.venv
+**/node_modules
+**/dist
+**/.cache
+**/.runtime
+**/__pycache__
+**/*.pyc
+**/*.db
+**/*.db-wal
+**/*.db-shm
+**/.pytest_cache
+**/.ruff_cache
+**/*.log
+.git

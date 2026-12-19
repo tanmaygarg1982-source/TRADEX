@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: tradex-market-intelligence
+    runtime: docker
+    plan: 1c-2g
+    region: singapore
+    healthCheckPath: /api/health
+    disk:
+      name: tradex-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: TRADEX_ENVIRONMENT
+        value: production
+      - key: TRADEX_DATABASE_URL
+        value: sqlite:////var/data/tradex.db
+      - key: TRADEX_JWT_SECRET
+        generateValue: true

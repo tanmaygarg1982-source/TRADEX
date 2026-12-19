@@ -1,0 +1,29 @@
+/* Motion is optional and respects both operating-system and in-app preferences. */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes scene-in {
+  from { opacity: 0; transform: translateY(10px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes shimmer {
+  to { background-position: -200% 0; }
+}
+.hero-copy { animation: rise-in .55s ease both; }
+.market-geometry { animation: scene-in .8s .08s ease both; }
+.skeleton {
+  background: linear-gradient(90deg, var(--surface-raised) 25%, rgb(var(--accent-rgb) / .13) 50%, var(--surface-raised) 75%);
+  background-size: 200% 100%; animation: shimmer 1.6s linear infinite;
+}
+@supports (animation-timeline: view()) {
+  .status-section { animation: rise-in linear both; animation-timeline: view(); animation-range: entry 0% entry 24%; }
+}
+:root[data-reduced-effects="true"] *, :root[data-reduced-effects="true"] *::before, :root[data-reduced-effects="true"] *::after {
+  animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+}
