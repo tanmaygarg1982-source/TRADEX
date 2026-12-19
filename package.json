@@ -1,0 +1,13 @@
+{
+  "name": "tradex-analytics",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Stock analytics dashboard with a local forecasting engine and optional market data provider.",
+  "engines": { "node": ">=22.16.0" },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "test": "node --test tests/*.test.js",
+    "build:worker": "node scripts/build-worker.mjs"
+  }
+}
