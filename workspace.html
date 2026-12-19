@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090f1c">
+  <meta name="description" content="TRADEX Pro — interactive Indian market research workspace">
+  <title>TRADEX Pro | Market Workspace</title>
+  <link rel="stylesheet" href="./workspace.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon-sprite" aria-hidden="true">
+    <symbol id="i-brand" viewBox="0 0 24 24"><path d="M2 18 8 6l4 7 4-9 6 14h-5l-2-6-3 7-4-7-3 6z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 20h18M5 15l5-6 4 3 7-9"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 5h7l2 2 2-2h7v14h-7l-2 2-2-2H3zM12 7v14"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="m9 3-.6 2.5-2 1.2L4 6 2 10l2 1.8v2.4L2 16l2 4 2.4-.7 2 1.2L9 23h5l.6-2.5 2-1.2 2.4.7 2-4-2-1.8v-2.4l2-1.8-2-4-2.4.7-2-1.2L14 3z" transform="translate(1 -1) scale(.92)"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 8a8 8 0 0 0-14-2L3 9m0-5v5h5M4 16a8 8 0 0 0 14 2l3-3m0 5v-5h-5"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M5 17h14l-2-3V9a5 5 0 0 0-10 0v5zM10 20h4"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 3"/></symbol>
+    <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="m4 17 6-6 4 4 7-9m-6 0h6v6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m4 7 6 6 4-4 7 9m-6 0h6v-6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 16v5h16v-5"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 17v4h16v-4"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 2 8 3v6c0 5-3 8-8 11-5-3-8-6-8-11V5z"/><path d="m8 12 3 3 5-6"/></symbol>
+  </svg>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a href="#overview" class="brand" aria-label="TRADEX overview">
+        <span class="brand-icon"><svg class="icon"><use href="#i-brand"/></svg></span>
+        <span>TRADEX<span class="brand-period">.</span><small>PRO WORKSPACE</small></span>
+      </a>
+      <div class="side-caption">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Workspace navigation">
+        <a href="#overview" data-route="overview"><svg class="icon"><use href="#i-grid"/></svg>Overview</a>
+        <a href="#markets" data-route="markets"><svg class="icon"><use href="#i-chart"/></svg>Market analysis</a>
+        <a href="#lab" data-route="lab"><svg class="icon"><use href="#i-layers"/></svg>Analysis lab</a>
+        <a href="#forecast" data-route="forecast"><svg class="icon"><use href="#i-spark"/></svg>AI forecast</a>
+        <a href="#data" data-route="data"><svg class="icon"><use href="#i-chart"/></svg>Daily data</a>
+        <a href="#journal" data-route="journal"><svg class="icon"><use href="#i-note"/></svg>Trade journal</a>
+        <a href="#learn" data-route="learn"><svg class="icon"><use href="#i-book"/></svg>Learning desk</a>
+        <a href="#account" data-route="account"><svg class="icon"><use href="#i-shield"/></svg>Account</a>
+      </nav>
+      <div class="side-bottom">
+        <a href="#settings" data-route="settings" class="side-settings"><svg class="icon"><use href="#i-settings"/></svg>Settings</a>
+        <div class="side-status"><span class="status-orb"></span><span><b>Research workspace</b><small id="storage-label">Connecting…</small></span></div>
+      </div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar">
+        <button class="icon-btn mobile-menu" id="menu-toggle" aria-label="Toggle navigation" aria-expanded="false"><svg class="icon"><use href="#i-menu"/></svg></button>
+        <div class="breadcrumb"><span>Workspace</span><i>/</i><b id="crumb">Overview</b></div>
+        <div class="top-actions">
+          <div class="search-wrap">
+            <label class="search-box"><svg class="icon"><use href="#i-search"/></svg><input id="search" type="search" placeholder="Search symbols…" autocomplete="off" aria-label="Search symbols" aria-controls="search-results"><kbd>⌘ K</kbd></label>
+            <div id="search-results" class="search-results" hidden></div>
+          </div>
+          <button class="icon-btn" id="alerts-open" aria-label="Manage price alerts" title="Price alerts"><svg class="icon"><use href="#i-bell"/></svg><span id="alert-dot" class="alert-dot" hidden></span></button>
+        </div>
+      </header>
+      <div class="market-tape" aria-label="Live crypto market ticker">
+        <span class="tape-label"><i></i> MARKET TAPE</span>
+        <div class="tape-window"><div id="tape-track" class="tape-track">Connecting to market feed…</div></div>
+        <button id="tape-pause" class="tape-pause" aria-label="Pause market ticker" aria-pressed="false">Ⅱ</button>
+      </div>
+      <main id="main" tabindex="-1"></main>
+      <footer class="app-footer"><span>TRADEX Pro · Research workspace</span><a href="./index.html">Cinematic terminal</a><span>Educational use only. Not financial advice.</span></footer>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <dialog id="dialog" class="dialog">
+    <div class="dialog-head"><h2 id="dialog-title"></h2><button class="icon-btn" id="dialog-close" aria-label="Close dialog"><svg class="icon"><use href="#i-close"/></svg></button></div>
+    <div id="dialog-body"></div>
+  </dialog>
+</body>
+</html>
+

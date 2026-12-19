@@ -1,5 +1,26 @@
 # TRADEX
 
+## Cinematic terminal
+
+The default page is a standalone educational market simulation. Open `index.html` directly, or host `index.html`, `style.css` and `script.js` together. No installation or build is needed. Google Fonts is optional and system fonts provide a fallback.
+
+The simulated prices update every 1.6 seconds. Four updates advance one simulated minute. Charts, indicators and tables share the same price history. The LSTM + XGBoost label describes an illustrative architecture. The displayed forecast uses a local statistical estimate.
+
+The footer links to the earlier full research workspace when its files are available. That workspace retains the live crypto feed, account storage and optional equity provider. The standalone three-file edition uses browser-local storage for notes, trades, alerts and preferences.
+
+### Customize the standalone edition
+
+1. Change `--accent` in `style.css` to set the default accent.
+2. Change `--accent-rgb` to match its RGB channels.
+3. Edit `--bg` and `--bg-deep` for the dark background.
+4. Edit `--loss`, `--blue`, `--violet` and `--gold` for signal colors.
+5. Change `--heading`, `--body` and `--mono` to adjust typography.
+6. Update the Google Fonts link in `index.html` if you change font families.
+7. Edit `definitions` in `script.js` for sample symbols, prices and volumes.
+8. Change the interval at the final `setInterval` in `script.js` to adjust feed speed.
+
+## Full research workspace
+
 A responsive market research workspace for Indian equities and digital assets, with live crypto charts, technical analysis, daily data entry and account storage.
 
 ## Run locally

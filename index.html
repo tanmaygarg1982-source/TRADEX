@@ -1,89 +1,213 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-accent="emerald" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090f1c">
-  <meta name="description" content="TRADEX Pro — interactive Indian market research workspace">
-  <title>TRADEX Pro | Market Workspace</title>
+  <meta name="theme-color" content="#080c17">
+  <meta name="description" content="TRADEX Pro is an interactive Indian market research terminal with educational market simulation.">
+  <title>TRADEX Pro | Market Intelligence Terminal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./app.js"></script>
+  <script defer src="./script.js"></script>
 </head>
 <body>
-  <div class="scroll-progress" aria-hidden="true"></div>
-  <svg xmlns="http://www.w3.org/2000/svg" class="icon-sprite" aria-hidden="true">
-    <symbol id="i-brand" viewBox="0 0 24 24"><path d="M2 18 8 6l4 7 4-9 6 14h-5l-2-6-3 7-4-7-3 6z" fill="currentColor" stroke="none"/></symbol>
-    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
-    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 20h18M5 15l5-6 4 3 7-9"/></symbol>
-    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z"/></symbol>
-    <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 5h7l2 2 2-2h7v14h-7l-2 2-2-2H3zM12 7v14"/></symbol>
-    <symbol id="i-note" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
-    <symbol id="i-settings" viewBox="0 0 24 24"><path d="m9 3-.6 2.5-2 1.2L4 6 2 10l2 1.8v2.4L2 16l2 4 2.4-.7 2 1.2L9 23h5l.6-2.5 2-1.2 2.4.7 2-4-2-1.8v-2.4l2-1.8-2-4-2.4.7-2-1.2L14 3z" transform="translate(1 -1) scale(.92)"/><circle cx="12" cy="12" r="3"/></symbol>
-    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
-    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 8a8 8 0 0 0-14-2L3 9m0-5v5h5M4 16a8 8 0 0 0 14 2l3-3m0 5v-5h-5"/></symbol>
-    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z"/></symbol>
-    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
-    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M5 17h14l-2-3V9a5 5 0 0 0-10 0v5zM10 20h4"/></symbol>
-    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 3"/></symbol>
-    <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></symbol>
-    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol>
-    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
-    <symbol id="i-up" viewBox="0 0 24 24"><path d="m4 17 6-6 4 4 7-9m-6 0h6v6"/></symbol>
-    <symbol id="i-down" viewBox="0 0 24 24"><path d="m4 7 6 6 4-4 7 9m-6 0h6v-6"/></symbol>
-    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
-    <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
-    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></symbol>
-    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 16v5h16v-5"/></symbol>
-    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 17v4h16v-4"/></symbol>
-    <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 2 8 3v6c0 5-3 8-8 11-5-3-8-6-8-11V5z"/><path d="m8 12 3 3 5-6"/></symbol>
-  </svg>
-  <div class="app-shell">
-    <aside class="sidebar" id="sidebar">
-      <a href="#overview" class="brand" aria-label="TRADEX overview">
-        <span class="brand-icon"><svg class="icon"><use href="#i-brand"/></svg></span>
-        <span>TRADEX<span class="brand-period">.</span><small>PRO WORKSPACE</small></span>
-      </a>
-      <div class="side-caption">WORKSPACE</div>
-      <nav class="side-nav" aria-label="Workspace navigation">
-        <a href="#overview" data-route="overview"><svg class="icon"><use href="#i-grid"/></svg>Overview</a>
-        <a href="#markets" data-route="markets"><svg class="icon"><use href="#i-chart"/></svg>Market analysis</a>
-        <a href="#lab" data-route="lab"><svg class="icon"><use href="#i-layers"/></svg>Analysis lab</a>
-        <a href="#forecast" data-route="forecast"><svg class="icon"><use href="#i-spark"/></svg>AI forecast</a>
-        <a href="#data" data-route="data"><svg class="icon"><use href="#i-chart"/></svg>Daily data</a>
-        <a href="#journal" data-route="journal"><svg class="icon"><use href="#i-note"/></svg>Trade journal</a>
-        <a href="#learn" data-route="learn"><svg class="icon"><use href="#i-book"/></svg>Learning desk</a>
-        <a href="#account" data-route="account"><svg class="icon"><use href="#i-shield"/></svg>Account</a>
-      </nav>
-      <div class="side-bottom">
-        <a href="#settings" data-route="settings" class="side-settings"><svg class="icon"><use href="#i-settings"/></svg>Settings</a>
-        <div class="side-status"><span class="status-orb"></span><span><b>Research workspace</b><small id="storage-label">Connecting…</small></span></div>
-      </div>
-    </aside>
-    <div class="workspace">
-      <header class="topbar">
-        <button class="icon-btn mobile-menu" id="menu-toggle" aria-label="Toggle navigation" aria-expanded="false"><svg class="icon"><use href="#i-menu"/></svg></button>
-        <div class="breadcrumb"><span>Workspace</span><i>/</i><b id="crumb">Overview</b></div>
-        <div class="top-actions">
-          <div class="search-wrap">
-            <label class="search-box"><svg class="icon"><use href="#i-search"/></svg><input id="search" type="search" placeholder="Search symbols…" autocomplete="off" aria-label="Search symbols" aria-controls="search-results"><kbd>⌘ K</kbd></label>
-            <div id="search-results" class="search-results" hidden></div>
-          </div>
-          <button class="icon-btn" id="alerts-open" aria-label="Manage price alerts" title="Price alerts"><svg class="icon"><use href="#i-bell"/></svg><span id="alert-dot" class="alert-dot" hidden></span></button>
-        </div>
-      </header>
-      <div class="market-tape" aria-label="Live crypto market ticker">
-        <span class="tape-label"><i></i> MARKET TAPE</span>
-        <div class="tape-window"><div id="tape-track" class="tape-track">Connecting to market feed…</div></div>
-        <button id="tape-pause" class="tape-pause" aria-label="Pause market ticker" aria-pressed="false">Ⅱ</button>
-      </div>
-      <main id="main" tabindex="-1"></main>
-      <footer class="app-footer"><span>TRADEX Pro · Research workspace</span><span>Educational use only. Not financial advice.</span></footer>
-    </div>
+  <a class="skip-link" href="#main">Skip to dashboard</a>
+  <div class="ambient" aria-hidden="true"><div class="ambient__mesh"></div><div class="ambient__grid"></div><div class="ambient__grain"></div></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro__brand"><span class="brand-mark">T</span> TRADEX <small>PRO</small></div>
+    <div class="intro__track"><span></span></div><p>Connecting to market...</p>
   </div>
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <dialog id="dialog" class="dialog">
-    <div class="dialog-head"><h2 id="dialog-title"></h2><button class="icon-btn" id="dialog-close" aria-label="Close dialog"><svg class="icon"><use href="#i-close"/></svg></button></div>
-    <div id="dialog-body"></div>
-  </dialog>
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 20h18M4 15l5-5 4 3 7-9"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M5 17h14l-2-3V9a5 5 0 0 0-10 0v5zM10 20h4"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 5h7l2 2 2-2h7v14h-7l-2 2-2-2H3zM12 7v14"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  </svg>
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a class="brand" href="#overview" aria-label="TRADEX Pro home"><span class="brand-mark">T</span><span>TRADEX<span class="brand__pro">PRO</span></span></a>
+      <nav class="nav__links" id="nav-links" aria-label="Main navigation">
+        <a href="#overview" class="is-active">Overview</a><a href="#workspace">Charts</a><a href="#intelligence">Intelligence</a><a href="#journal">Journal</a><a href="#learn">Learn</a>
+      </nav>
+      <div class="nav__actions">
+        <span class="market-status" id="market-status"><i></i><span>Market clock</span></span>
+        <button class="icon-btn" id="search-open" aria-label="Open command search" title="Search (Ctrl+K)"><svg><use href="#i-search"/></svg></button>
+        <button class="icon-btn" id="theme-open" aria-label="Open appearance settings" title="Appearance"><svg><use href="#i-sun"/></svg></button>
+        <button class="icon-btn" id="alerts-open" aria-label="Manage price alerts" title="Alerts"><svg><use href="#i-bell"/></svg></button>
+        <button class="icon-btn nav__menu" id="menu-open" aria-label="Toggle navigation" aria-expanded="false"><svg><use href="#i-menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <div class="ticker" aria-label="Simulated market ticker">
+    <div class="ticker__label"><span class="pulse-dot"></span> MARKET TAPE</div>
+    <div class="ticker__window"><div class="ticker__track" id="ticker-track"></div></div>
+    <span class="ticker__clock" id="ticker-clock" title="India weekday cash-market schedule. Exchange holidays are not included."></span>
+    <button class="ticker__pause" id="ticker-pause" aria-label="Pause ticker" aria-pressed="false"><svg><use href="#i-pause"/></svg></button>
+  </div>
+  <nav class="dots" aria-label="Section navigator">
+    <a href="#overview" aria-label="Overview"></a><a href="#workspace" aria-label="Chart workspace"></a><a href="#intelligence" aria-label="Intelligence"></a><a href="#journal" aria-label="Journal"></a><a href="#learn" aria-label="Learning"></a>
+  </nav>
+  <main id="main">
+    <section class="hero wrap" id="overview" data-zone>
+      <svg class="hero__backline" viewBox="0 0 1200 260" preserveAspectRatio="none" aria-hidden="true">
+        <defs><linearGradient id="backline-fill" x2="0" y2="1"><stop stop-color="#00f5a0" stop-opacity=".22"/><stop offset="1" stop-color="#3d7bff" stop-opacity="0"/></linearGradient></defs>
+        <path d="M0 222L85 208 145 218 230 176 300 188 380 143 445 160 515 120 580 136 655 94 730 110 815 69 875 82 955 49 1020 65 1110 24 1200 12V260H0Z" fill="url(#backline-fill)"/>
+        <path class="hero__backline-path" d="M0 222L85 208 145 218 230 176 300 188 380 143 445 160 515 120 580 136 655 94 730 110 815 69 875 82 955 49 1020 65 1110 24 1200 12" pathLength="1" fill="none" stroke="#50e6b7" stroke-width="2"/>
+        <circle class="hero__traveler" r="4" fill="#99ffdf"><animateMotion dur="7s" repeatCount="indefinite" path="M0 222L85 208 145 218 230 176 300 188 380 143 445 160 515 120 580 136 655 94 730 110 815 69 875 82 955 49 1020 65 1110 24 1200 12"/></circle>
+      </svg>
+      <div class="hero__copy">
+        <div class="eyebrow"><span class="eyebrow__line"></span> INDIAN MARKET INTELLIGENCE <span class="eyebrow__tag">SIMULATION</span></div>
+        <h1><span>Market insight.</span><span class="hero__gradient">In motion.</span></h1>
+        <p>Explore price action, technical signals and risk in a cinematic research terminal built for the Indian market.</p>
+        <div class="hero__actions"><a class="button button--primary" href="#workspace"><svg><use href="#i-chart"/></svg> Open chart workspace</a><a class="button button--ghost" href="#learn"><svg><use href="#i-book"/></svg> Explore learning desk</a></div>
+        <div class="hero__proof"><span><svg><use href="#i-check"/></svg> <b id="instrument-count">15</b> instruments</span><span><svg><use href="#i-check"/></svg> Local research tools</span></div>
+      </div>
+      <div class="hero__visual" id="hero-visual" aria-label="Animated illustrative market chart">
+        <div class="scene">
+          <div class="scene__halo"></div><div class="scene__floor"></div>
+          <div class="scene__pillars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="scene__panel">
+            <div class="scene__head"><span><i></i> NIFTY 50</span><b id="scene-price"></b></div>
+            <svg id="hero-chart" class="scene__chart" viewBox="0 0 420 190" role="img" aria-label="NIFTY 50 simulated price trend"></svg>
+            <div class="scene__foot"><span>PRICE ACTION</span><span>1D SESSION</span></div>
+          </div>
+          <div class="scene__chip scene__chip--top"><span class="scene__chip-icon"><svg><use href="#i-layers"/></svg></span><span><small>Signal strength</small><b id="scene-signal">Balanced</b></span></div>
+          <div class="scene__chip scene__chip--bottom"><span class="scene__chip-icon"><svg><use href="#i-chart"/></svg></span><span><small>Session change</small><b id="scene-change"></b></span></div>
+        </div>
+      </div>
+    </section>
+    <section class="wrap section index-section" aria-labelledby="indices-title">
+      <div class="section-head"><div><div class="eyebrow"><span class="eyebrow__line"></span> MARKET MONITOR</div><h2 id="indices-title">Index snapshot</h2></div><span class="status-pill"><i class="pulse-dot"></i> Simulated feed</span></div>
+      <div class="index-grid" id="index-grid"></div>
+    </section>
+    <section class="zone zone--chart" id="workspace" data-zone>
+      <div class="wrap section">
+        <div class="section-head"><div><div class="eyebrow"><span class="eyebrow__line"></span> RESEARCH DESK</div><h2>Pro chart workspace</h2></div><span class="status-pill"><i class="pulse-dot"></i> Streaming simulation</span></div>
+        <div class="workspace-grid">
+          <div class="panel chart-panel">
+            <div class="panel-head"><div><label class="sr-only" for="symbol-select">Chart instrument</label><select id="symbol-select" class="select select--symbol"></select><div class="chart-quote"><strong id="chart-price"></strong><span id="chart-change"></span></div></div><div class="segmented" id="chart-mode" aria-label="Chart display"><button data-mode="candle" class="is-active">Candles</button><button data-mode="line">Line</button><button data-mode="area">Area</button></div></div>
+            <div class="chart-tools"><div class="segmented" id="timeframes" aria-label="Chart timeframe"><button data-frame="1m">1m</button><button data-frame="5m">5m</button><button data-frame="15m">15m</button><button data-frame="1D" class="is-active">1D</button><button data-frame="1W">1W</button><button data-frame="1M">1M</button><button data-frame="1Y">1Y</button></div>
+              <div class="toggles"><label><input type="checkbox" id="ma20" checked> MA 20</label><label><input type="checkbox" id="ma50" checked> MA 50</label><label><input type="checkbox" id="bands"> Bands</label><label><input type="checkbox" id="levels"> Levels</label></div>
+            </div>
+            <div class="chart-stage" id="chart-stage" tabindex="0" aria-label="Interactive price chart. Use left and right arrow keys to inspect candles.">
+              <svg id="main-chart" viewBox="0 0 900 390" role="img" aria-label="Price and volume chart"></svg>
+              <div class="chart-tooltip" id="chart-tooltip" hidden></div>
+            </div>
+            <div class="chart-legend"><span><i class="legend-dot legend-dot--ma20"></i> MA 20</span><span><i class="legend-dot legend-dot--ma50"></i> MA 50</span><span><i class="legend-dot legend-dot--volume"></i> Volume</span><span id="chart-caption">Daily candles</span></div>
+          </div>
+          <aside class="panel watch-panel">
+            <div class="panel-head"><div><div class="eyebrow">YOUR LIST</div><h3>Watchlist</h3></div><button class="icon-btn" id="watch-edit" aria-label="Edit watchlist"><svg><use href="#i-layers"/></svg></button></div>
+            <div id="watchlist" class="watchlist"></div>
+            <button class="button button--ghost button--full" id="watch-add">Manage symbols</button>
+          </aside>
+        </div>
+        <div class="panel data-panel">
+          <div class="panel-head"><div><div class="eyebrow">SESSION HISTORY</div><h3>OHLC data</h3></div><button class="button button--ghost" id="export-csv">Export CSV</button></div>
+          <div class="table-wrap"><table><thead id="ohlc-head"></thead><tbody id="ohlc-body"></tbody><tfoot id="ohlc-foot"></tfoot></table></div>
+        </div>
+        <div class="levels-grid" id="levels-grid"></div>
+      </div>
+    </section>
+    <section class="zone zone--intel" id="intelligence" data-zone>
+      <div class="wrap section">
+        <div class="section-head"><div><div class="eyebrow"><span class="eyebrow__line"></span> SIGNAL RESEARCH</div><h2>Market intelligence</h2></div><span class="status-pill">Educational models</span></div>
+        <div class="panel"><div class="panel-head"><div><div class="eyebrow">TECHNICAL PROFILE</div><h3>Indicator dashboard</h3></div><span id="technical-symbol" class="mono"></span></div><div class="indicator-grid" id="indicators"></div><div class="summary-meter" id="summary-meter"></div></div>
+        <div class="intel-grid">
+          <div class="panel forecast"><div class="panel-head"><div><div class="eyebrow">SCENARIO ENGINE</div><h3>AI prediction center</h3></div><span class="badge">LSTM + XGBoost Ensemble</span></div>
+            <p class="muted">Illustrative LSTM + XGBoost Ensemble scenario. The projection uses a local statistical estimate.</p>
+            <div id="forecast-balance" class="forecast-balance"></div>
+            <svg id="forecast-chart" class="forecast__chart" viewBox="0 0 640 210" role="img" aria-label="Illustrative forecast with confidence band"></svg>
+            <div class="metric-grid" id="forecast-metrics"></div><div class="factor-list" id="factors"></div>
+            <p class="notice">Educational projection only. Future prices are uncertain and may fall outside the band.</p>
+          </div>
+          <div class="panel"><div class="panel-head"><div><div class="eyebrow">MARKET PULSE</div><h3>Market overview</h3></div></div>
+            <div class="pulse-grid" id="market-pulse"></div><div id="breadth-visual"></div><h4>Sector heatmap</h4><div class="heatmap" id="heatmap"></div>
+            <h4>Top movers</h4><div id="movers" class="movers"></div>
+          </div>
+        </div>
+        <div class="panel"><div class="panel-head"><div><div class="eyebrow">DERIVATIVES</div><h3>Sample option chain</h3></div><span class="badge">Illustrative</span></div>
+          <div class="table-wrap"><table><thead><tr><th>Call OI</th><th>Call premium</th><th>Strike</th><th>Put premium</th><th>Put OI</th></tr></thead><tbody id="option-chain"></tbody></table></div>
+        </div>
+      </div>
+    </section>
+    <section class="zone zone--story" id="method">
+      <div class="wrap section story">
+        <div class="story__visual panel"><div class="eyebrow">RESEARCH PROCESS</div><h2 id="story-title">Market data</h2><svg id="story-graphic" viewBox="0 0 380 240" role="img" aria-label="Research process illustration"></svg><p id="story-caption">Start with consistent price and volume observations.</p></div>
+        <div class="story__steps">
+          <article class="story-step is-active" data-step="0"><span class="eyebrow">STEP 01</span><h3>Market data</h3><p>Inspect open, high, low, close and volume. Every view shares the same simulated market feed.</p></article>
+          <article class="story-step" data-step="1"><span class="eyebrow">STEP 02</span><h3>Indicators</h3><p>Compare trend, momentum and volatility through moving averages, RSI and bands.</p></article>
+          <article class="story-step" data-step="2"><span class="eyebrow">STEP 03</span><h3>AI model</h3><p>Explore a transparent educational forecast with a projected range and key factors.</p></article>
+          <article class="story-step" data-step="3"><span class="eyebrow">STEP 04</span><h3>Signal &amp; risk</h3><p>Record a thesis, define a stop and target, and review the outcome in your journal.</p></article>
+        </div>
+      </div>
+    </section>
+    <section class="wrap section" id="tools">
+      <div class="section-head"><div><div class="eyebrow"><span class="eyebrow__line"></span> RESEARCH TOOLKIT</div><h2>Explore the terminal</h2></div><div class="carousel-controls"><button class="icon-btn" id="carousel-prev" aria-label="Previous tools">‹</button><button class="icon-btn" id="carousel-next" aria-label="Next tools">›</button></div></div>
+      <div class="carousel" id="tool-carousel" tabindex="0" aria-label="Research tools carousel">
+        <button class="tool-card" data-tool="screener"><svg><use href="#i-search"/></svg><h3>Stock screener</h3><p>Filter instruments by direction and sector.</p><span>Open tool</span></button>
+        <button class="tool-card" data-tool="options"><svg><use href="#i-layers"/></svg><h3>Option chain</h3><p>Compare sample call and put open interest.</p><span>View chain</span></button>
+        <button class="tool-card" data-tool="heatmap"><svg><use href="#i-chart"/></svg><h3>Sector heatmap</h3><p>Explore relative sector performance.</p><span>View sectors</span></button>
+        <button class="tool-card" data-tool="backtest"><svg><use href="#i-chart"/></svg><h3>Strategy backtest</h3><p>Test a moving-average crossover on sample history.</p><span>Run simulation</span></button>
+        <button class="tool-card" data-tool="alerts"><svg><use href="#i-bell"/></svg><h3>Price alerts</h3><p>Set thresholds on simulated instruments.</p><span>Manage alerts</span></button>
+        <button class="tool-card" data-tool="portfolio"><svg><use href="#i-layers"/></svg><h3>Portfolio</h3><p>Review your sample positions and allocation.</p><span>Open portfolio</span></button>
+        <button class="tool-card" data-tool="relative"><svg><use href="#i-chart"/></svg><h3>Relative strength</h3><p>Compare normalized returns with NIFTY 50.</p><span>Compare returns</span></button>
+        <button class="tool-card" data-tool="sizing"><svg><use href="#i-layers"/></svg><h3>Risk position sizing</h3><p>Estimate quantity from a risk budget and stop.</p><span>Calculate size</span></button>
+        <button class="tool-card" data-tool="correlation"><svg><use href="#i-layers"/></svg><h3>Correlation matrix</h3><p>Measure how selected instruments move together.</p><span>Inspect correlation</span></button>
+        <button class="tool-card" data-tool="drawdown"><svg><use href="#i-chart"/></svg><h3>Drawdown monitor</h3><p>Review peak-to-trough declines in sample history.</p><span>Review drawdown</span></button>
+        <button class="tool-card" data-tool="distribution"><svg><use href="#i-chart"/></svg><h3>Return distribution</h3><p>Inspect the spread of daily percentage returns.</p><span>Explore distribution</span></button>
+      </div>
+    </section>
+    <section class="zone zone--journal" id="journal" data-zone>
+      <div class="wrap section">
+        <div class="section-head"><div><div class="eyebrow"><span class="eyebrow__line"></span> PERSONAL RESEARCH</div><h2>Trade journal</h2></div><span class="status-pill">Saved on this device</span></div>
+        <div class="journal-grid">
+          <form class="panel" id="note-form"><h3>Add your analysis</h3><label class="field">Title<input id="note-title" required maxlength="80" placeholder="NIFTY breakout thesis"></label>
+            <fieldset class="tag-picker"><legend>Research tag</legend><div id="note-tags" class="segmented"><button type="button" data-tag="Intraday">Intraday</button><button type="button" data-tag="Swing" class="is-active">Swing</button><button type="button" data-tag="Positional">Positional</button><button type="button" data-tag="Learning">Learning</button></div></fieldset>
+            <label class="field">Analysis<textarea id="note-text" required maxlength="1500" rows="4" placeholder="Record your observations and risk plan…"></textarea></label>
+            <button class="button button--primary" type="submit">Save analysis</button>
+          </form>
+          <div class="panel"><h3>Research notes</h3><div id="notes" class="notes"></div></div>
+        </div>
+        <div class="panel data-panel"><div class="panel-head"><div><div class="eyebrow">TRADE PERFORMANCE</div><h3>Trade log</h3></div><button class="button button--ghost" id="trade-add">Add trade</button></div>
+          <div class="trade-summary" id="trade-summary"></div>
+          <div class="table-wrap"><table><thead><tr><th>Symbol</th><th>Entry</th><th>SL</th><th>Target</th><th>Exit</th><th>P&amp;L</th><th>R:R</th><th>Action</th></tr></thead><tbody id="trade-body"></tbody></table></div>
+        </div>
+      </div>
+    </section>
+    <section class="wrap section" id="learn" data-zone>
+      <div class="section-head"><div><div class="eyebrow"><span class="eyebrow__line"></span> LEARNING DESK</div><h2>Candlestick atlas</h2></div><span class="status-pill">Pattern guide</span></div>
+      <div class="pattern-grid" id="patterns"></div>
+      <div class="panel data-panel"><h3>Market glossary</h3><dl class="glossary"><div><dt>ATR</dt><dd>Average true range measures recent price movement.</dd></div><div><dt>Open interest</dt><dd>Outstanding derivative contracts that remain open.</dd></div><div><dt>Support</dt><dd>A price area where buying has previously emerged.</dd></div><div><dt>Drawdown</dt><dd>The decline from a portfolio peak to a later low.</dd></div></dl></div>
+      <div class="calendar-grid">
+        <div class="panel"><div class="eyebrow">SAMPLE SCHEDULE</div><h3>Economic calendar</h3><div id="calendar"></div></div>
+        <div class="panel"><div class="eyebrow">SAMPLE SENTIMENT</div><h3>Market briefing</h3><div id="news"></div></div>
+      </div>
+      <div class="panel data-panel"><h3>Frequently asked questions</h3><div class="faq">
+        <details><summary>Is this real market data?</summary><p>This standalone terminal uses an educational simulation. Prices, news, forecasts and events are illustrative.</p></details>
+        <details><summary>How are indicators calculated?</summary><p>Indicators are calculated from the selected simulated candle series using standard rolling formulas.</p></details>
+        <details><summary>Where are my notes stored?</summary><p>Notes, alerts, preferences and trades are saved in your browser’s local storage on this device.</p></details>
+        <details><summary>Can I place trades here?</summary><p>The journal records hypothetical trades for learning. It has no brokerage connection or order execution.</p></details>
+      </div></div>
+    </section>
+    <section class="wrap closing">
+      <div class="closing__art" aria-hidden="true"><svg><use href="#i-chart"/></svg></div>
+      <div><div class="eyebrow">TRADEX PRO</div><h2>Continue your research.</h2><p>Return to the chart and explore the next market scenario.</p></div>
+      <a href="#workspace" class="button button--primary">Open workspace</a>
+    </section>
+  </main>
+  <footer class="footer wrap"><a class="brand" href="#overview"><span class="brand-mark">T</span> TRADEX<span class="brand__pro">PRO</span></a><p>Sample data for educational purposes only. Not financial advice.</p><a id="legacy-link" href="./workspace.html" hidden>Full research workspace</a></footer>
+  <dialog class="dialog" id="dialog"><div class="dialog__head"><h2 id="dialog-title"></h2><button class="icon-btn" id="dialog-close" aria-label="Close dialog"><svg><use href="#i-close"/></svg></button></div><div id="dialog-content"></div></dialog>
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
 </body>
 </html>

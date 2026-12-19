@@ -21,6 +21,9 @@ const staticFiles=new Map([
   ["/",["index.html","text/html; charset=utf-8"]],
   ["/index.html",["index.html","text/html; charset=utf-8"]],
   ["/style.css",["style.css","text/css; charset=utf-8"]],
+  ["/script.js",["script.js","text/javascript; charset=utf-8"]],
+  ["/workspace.html",["workspace.html","text/html; charset=utf-8"]],
+  ["/workspace.css",["workspace.css","text/css; charset=utf-8"]],
   ["/app.js",["app.js","text/javascript; charset=utf-8"]],
   ["/market.js",["market.js","text/javascript; charset=utf-8"]],
   ["/live-market.js",["live-market.js","text/javascript; charset=utf-8"]],
@@ -28,7 +31,7 @@ const staticFiles=new Map([
   ["/fonts/IBMPlexMono-Regular.ttf",["fonts/IBMPlexMono-Regular.ttf","font/ttf"]]
 ]);
 const baseHeaders={"X-Content-Type-Options":"nosniff","Referrer-Policy":"strict-origin-when-cross-origin","X-Frame-Options":"DENY",
-  "Content-Security-Policy":"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.exchange.coinbase.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"};
+  "Content-Security-Policy":"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.exchange.coinbase.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"};
 function json(res,status,body,extra={}){
   res.writeHead(status,{...baseHeaders,"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store",...extra});
   res.end(JSON.stringify(body));

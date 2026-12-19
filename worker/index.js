@@ -1,7 +1,7 @@
 const workerKnown=new Set(instruments.map(x=>x.symbol));
 const workerHeaders={
   "X-Content-Type-Options":"nosniff","X-Frame-Options":"DENY","Referrer-Policy":"strict-origin-when-cross-origin",
-  "Content-Security-Policy":"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.exchange.coinbase.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"
+  "Content-Security-Policy":"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.exchange.coinbase.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"
 };
 const workerJson=(status,data,cookie)=>new Response(JSON.stringify(data),{status,headers:{
   ...workerHeaders,"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store",...(cookie?{"Set-Cookie":cookie}:{})

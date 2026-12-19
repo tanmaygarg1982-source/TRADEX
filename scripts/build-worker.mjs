@@ -6,7 +6,7 @@ if(path.dirname(path.resolve(out))!==path.resolve(root)||path.basename(out)!=="d
 await rm(out,{recursive:true,force:true});
 await mkdir(path.join(out,"server"),{recursive:true});
 const assets={};
-for(const [file,type] of Object.entries({"index.html":"text/html; charset=utf-8","style.css":"text/css; charset=utf-8","app.js":"text/javascript; charset=utf-8","market.js":"text/javascript; charset=utf-8","live-market.js":"text/javascript; charset=utf-8"}))
+for(const [file,type] of Object.entries({"index.html":"text/html; charset=utf-8","style.css":"text/css; charset=utf-8","script.js":"text/javascript; charset=utf-8","workspace.html":"text/html; charset=utf-8","workspace.css":"text/css; charset=utf-8","app.js":"text/javascript; charset=utf-8","market.js":"text/javascript; charset=utf-8","live-market.js":"text/javascript; charset=utf-8"}))
   assets["/"+file]={type,body:await readFile(path.join(root,file),"utf8")};
 for(const file of ["fonts/Manrope-Variable.ttf","fonts/IBMPlexMono-Regular.ttf"])
   assets["/"+file]={type:"font/ttf",base64:(await readFile(path.join(root,file))).toString("base64")};
