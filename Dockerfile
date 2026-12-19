@@ -13,8 +13,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 gosu \
     && rm -rf /var/lib/apt/lists/* \
     && useradd --create-home --uid 10001 appuser
 WORKDIR /app/backend
-COPY backend/requirements.txt ./
-RUN pip install --no-cache-dir -r requirements.txt
+COPY backend/requirements-runtime.txt ./
+RUN pip install --no-cache-dir -r requirements-runtime.txt
 COPY backend/ ./
 COPY --from=frontend /build/dist /app/frontend/dist
 COPY deploy/entrypoint.sh /app/entrypoint.sh

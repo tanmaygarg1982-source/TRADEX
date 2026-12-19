@@ -20,6 +20,7 @@ class Settings(BaseSettings):
     environment: Literal["development", "test", "production"] = "development"
     database_url: str = f"sqlite:///{(BACKEND_DIR / 'tradex.db').as_posix()}"
     jwt_secret: str = ""
+    storage_url: str = ""
     access_token_minutes: int = Field(default=15, ge=1, le=1440)
     refresh_token_days: int = Field(default=7, ge=1, le=90)
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"

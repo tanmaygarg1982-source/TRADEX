@@ -7,6 +7,7 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
+from . import storage
 
 from .api.router import VERSION, router
 from .config import get_settings
@@ -17,7 +18,8 @@ settings = get_settings()
 
 @asynccontextmanager
 async def lifespan(_app):
-    await asyncio.to_thread(register_models)
+    if not settings.storage_url:
+        await asyncio.to_thread(register_models)
     yield
 
 
@@ -31,6 +33,22 @@ app.add_middleware(
     allow_credentials=True, allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     allow_headers=["Authorization", "Content-Type"],
 )
+
+
+@app.middleware("http")
+async def persistent_storage(request: Request, call_next):
+    if settings.storage_url and request.url.path.startswith("/api/") and request.url.path not in {
+        "/api/health", "/api/storage-key"
+    }:
+        return await storage.handle(request, call_next)
+    return await call_next(request)
+
+
+@app.get("/api/storage-key", include_in_schema=False)
+def storage_key():
+    if not settings.storage_url:
+        raise HTTPException(404, "Not found.")
+    return {"public_key": storage.public_key()}
 
 
 @app.middleware("http")

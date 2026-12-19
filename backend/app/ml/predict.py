@@ -11,8 +11,10 @@ os.environ.setdefault("TF_NUM_INTEROP_THREADS", "2")
 import numpy as np
 
 from .features import FEATURES, WINDOW, features
-from .train import MODEL_DIR
+from .lightweight import LightweightModel
 from ..services.market import history, validate_symbol
+
+MODEL_DIR = Path(__file__).resolve().parent / "artifacts"
 
 
 @lru_cache(maxsize=8)
@@ -21,15 +23,10 @@ def load_model(symbol: str, demo_reference: bool = False):
     folder = root / symbol.replace("^", "IDX_").replace(".", "_")
     if not (folder / "metadata.json").exists():
         return None
-    import tensorflow as tf
-    from xgboost import XGBClassifier
     meta = json.loads((folder / "metadata.json").read_text(encoding="utf-8"))
     if meta["features"] != FEATURES or meta["window"] != WINDOW:
         raise ValueError("Model feature version mismatch.")
-    lstm = tf.keras.models.load_model(folder / "lstm.keras", compile=False)
-    xgb = XGBClassifier()
-    xgb.load_model(folder / "direction.json")
-    return meta, lstm, xgb
+    return meta, LightweightModel(folder)
 
 
 def predict(symbol: str, demo: bool = False) -> dict:
@@ -44,16 +41,15 @@ def predict(symbol: str, demo: bool = False) -> dict:
         bundle = load_model(reference, True) or load_model(reference)
     if bundle is None:
         raise FileNotFoundError("Train a model with python -m app.ml.train first.")
-    meta, lstm, xgb = bundle
+    meta, model = bundle
     frame, source = history(symbol, "5Y", demo)
     f = features(frame)
     if len(f) < WINDOW:
         raise ValueError("Not enough observations for prediction.")
     raw = f[FEATURES].tail(WINDOW).to_numpy(dtype="float32")
     scaled = ((raw-np.array(meta["scaler_mean"]))/np.array(meta["scaler_scale"])).astype("float32")
-    expected_return = float(lstm(scaled[None, :, :], training=False).numpy().reshape(-1)[0])
+    expected_return, bullish = model.predict(scaled)
     expected_return = expected_return * meta.get("target_scale", 1.0) + meta.get("target_mean", 0.0)
-    bullish = float(xgb.predict_proba(scaled[-1:, :])[0, 1])
     close = float(frame.Close.iloc[-1])
     estimate = close * float(np.exp(np.clip(expected_return, -.2, .2)))
     sigma = meta["metrics"]["residual_log_std"]

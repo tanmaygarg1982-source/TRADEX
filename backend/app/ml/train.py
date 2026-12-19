@@ -98,6 +98,13 @@ def train(symbol: str, demo: bool, epochs: int, output: Path = MODEL_DIR, cached
     folder = output / symbol.replace("^", "IDX_").replace(".", "_")
     folder.mkdir(parents=True, exist_ok=True)
     model.save(folder / "lstm.keras")
+    recurrent = next(layer for layer in model.layers if isinstance(layer, tf.keras.layers.LSTM))
+    dense = [layer for layer in model.layers if isinstance(layer, tf.keras.layers.Dense)]
+    kernel, recurrent_kernel, bias = recurrent.get_weights()
+    hidden_kernel, hidden_bias = dense[0].get_weights()
+    output_kernel, output_bias = dense[1].get_weights()
+    np.savez_compressed(folder / "inference.npz", kernel=kernel, recurrent=recurrent_kernel, bias=bias,
+                        dense=hidden_kernel, dense_bias=hidden_bias, output=output_kernel, output_bias=output_bias)
     classifier.save_model(folder / "direction.json")
     (folder / "metadata.json").write_text(json.dumps(metadata, indent=2), encoding="utf-8")
     return metrics

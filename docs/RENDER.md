@@ -1,16 +1,17 @@
-# Permanent hosting on Render
+# Free hosting on Render
 
-The included `render.yaml` defines a Docker web service and a persistent SQLite disk. The interface and API share one HTTPS origin. A generated secret signs access tokens.
+The Blueprint uses one free Docker web service. The interface and API share one HTTPS origin. Render may suspend the service after inactivity, so the first request can take a minute.
 
 ## Deploy
 
-1. Connect the GitHub repository in the Render Dashboard.
-2. Choose **New > Blueprint**, select the deployment branch, and use `render.yaml`.
-3. Review the paid compute and disk costs before approving the Blueprint.
-4. Wait for the build and health check, then open the service's `onrender.com` URL.
+1. Connect the GitHub repository in Render and choose **New > Blueprint**.
+2. Select the deployment branch and review `render.yaml`. Confirm the plan is **Free** and there is no disk or paid resource.
+3. Deploy and copy the service's HTTPS `onrender.com` origin.
+4. Set `TRADEX_SERVICE_ORIGIN` to that exact origin in the connected TRADEX Site's environment and redeploy the Site. The Site's D1 database stores encrypted SQLite snapshots.
+5. Open the Render URL. The generated `TRADEX_JWT_SECRET` must remain stable across restarts. Back it up securely because it also derives the snapshot encryption key.
 
-The default plan is 1 CPU / 2 GB RAM with a 1 GB disk. TensorFlow loads models on demand. Monitor memory and adjust the plan if needed. Keep a single instance with SQLite and back up the disk.
+This configuration supports one application instance. Snapshots are limited to 4 MB compressed. The API returns a storage error if a change cannot be persisted. Keep the Site and its D1 database available.
 
-Password recovery email requires configuring `TRADEX_SMTP_HOST`, `TRADEX_SMTP_PORT`, `TRADEX_SMTP_USER`, `TRADEX_SMTP_PASSWORD`, and `TRADEX_SMTP_SENDER` in the service's environment. Never commit credentials. Set `TRADEX_PUBLIC_ORIGIN` and `TRADEX_CORS_ORIGINS` explicitly if you add a custom domain.
+Password recovery email requires `TRADEX_SMTP_HOST`, `TRADEX_SMTP_PORT`, `TRADEX_SMTP_USER`, `TRADEX_SMTP_PASSWORD`, and `TRADEX_SMTP_SENDER`. Never commit credentials. Set `TRADEX_PUBLIC_ORIGIN` and `TRADEX_CORS_ORIGINS` if adding a custom domain.
 
-Yahoo Finance data may be delayed or unavailable. Demo data is labelled. Institutional flows, the calendar and option chains contain illustrative data. Review data-provider licensing and the security and operational guidance in `DEPLOYMENT.md` before opening the service to the public.
+The runtime uses exported NumPy LSTM weights and numerical XGBoost trees for inference. Training still uses the full dependencies in `requirements.txt`. Yahoo data may be delayed or unavailable. Demo data is labelled, and some research datasets are illustrative. Review provider licensing before public use.
