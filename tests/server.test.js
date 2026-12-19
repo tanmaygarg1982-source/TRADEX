@@ -43,7 +43,8 @@ test("server isolates workspaces and supports account sessions",async t=>{
   const guest=await request("/api/state"), guestCookie=cookieOf(guest);
   assert.ok(guestCookie);
   assert.equal((await guest.json()).state,null);
-  const state={watchlist:["NIFTY50"],alerts:[],notes:[],trades:[],imports:{},theme:"mint"};
+  const state={watchlist:["NIFTY50"],alerts:[],notes:[],trades:[],imports:{},
+    entries:{NIFTY50:[{date:"2026-12-18",open:100,high:110,low:95,close:105,volume:10}]},theme:"light"};
   assert.equal((await request("/api/state","PUT",state,guestCookie,"https://other.example")).status,403);
   assert.equal((await request("/api/state","PUT",state,guestCookie)).status,200);
   assert.deepEqual((await (await request("/api/state","GET",null,guestCookie)).json()).state,state);

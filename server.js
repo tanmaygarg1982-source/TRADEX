@@ -6,11 +6,12 @@ import {fileURLToPath} from "node:url";
 import {instruments,demoDaily,demoIntraday,ranges} from "./market.js";
 import {cookieToken,makeToken,sessionCookie,identify,register,login,logout} from "./auth.js";
 import {validState} from "./state.js";
+import {getCryptoQuotes,getCryptoSeries} from "./live-market.js";
 
 const root=path.dirname(fileURLToPath(import.meta.url));
 const dataDir=path.resolve(process.env.TRADEX_DATA_DIR||path.join(root,"data","sessions"));
 const apiKey=process.env.TWELVE_DATA_API_KEY||"";
-let providerSymbols=Object.fromEntries(instruments.filter(x=>x.sector!=="Index").map(x=>[x.symbol,x.symbol+":NSE"]));
+let providerSymbols=Object.fromEntries(instruments.filter(x=>!["Index","Crypto"].includes(x.sector)).map(x=>[x.symbol,x.symbol+":NSE"]));
 if(process.env.TWELVE_DATA_SYMBOLS){
   try{providerSymbols={...providerSymbols,...JSON.parse(process.env.TWELVE_DATA_SYMBOLS)};}
   catch{console.error("Invalid TWELVE_DATA_SYMBOLS JSON");process.exit(1);}
@@ -21,10 +22,13 @@ const staticFiles=new Map([
   ["/index.html",["index.html","text/html; charset=utf-8"]],
   ["/style.css",["style.css","text/css; charset=utf-8"]],
   ["/app.js",["app.js","text/javascript; charset=utf-8"]],
-  ["/market.js",["market.js","text/javascript; charset=utf-8"]]
+  ["/market.js",["market.js","text/javascript; charset=utf-8"]],
+  ["/live-market.js",["live-market.js","text/javascript; charset=utf-8"]],
+  ["/fonts/Manrope-Variable.ttf",["fonts/Manrope-Variable.ttf","font/ttf"]],
+  ["/fonts/IBMPlexMono-Regular.ttf",["fonts/IBMPlexMono-Regular.ttf","font/ttf"]]
 ]);
 const baseHeaders={"X-Content-Type-Options":"nosniff","Referrer-Policy":"strict-origin-when-cross-origin","X-Frame-Options":"DENY",
-  "Content-Security-Policy":"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"};
+  "Content-Security-Policy":"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.exchange.coinbase.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"};
 function json(res,status,body,extra={}){
   res.writeHead(status,{...baseHeaders,"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store",...extra});
   res.end(JSON.stringify(body));
@@ -76,6 +80,15 @@ async function provider(symbol,range){
 const server=http.createServer(async(req,res)=>{
   try{
     const url=new URL(req.url,"http://localhost"), p=url.pathname;
+    if(p==="/api/crypto/quotes"&&req.method==="GET"){
+      try{return json(res,200,{quotes:await getCryptoQuotes()});}catch{return json(res,502,{error:"Coinbase feed unavailable."});}
+    }
+    if(p==="/api/crypto/series"&&req.method==="GET"){
+      const range=url.searchParams.get("range")||"1M";
+      if(!ranges.includes(range))return json(res,400,{error:"Invalid range."});
+      try{return json(res,200,await getCryptoSeries(url.searchParams.get("symbol"),range));}
+      catch{return json(res,502,{error:"Coinbase feed unavailable."});}
+    }
     if(p==="/api/health"&&req.method==="GET")return json(res,200,{app:"TRADEX",providerConfigured:!!apiKey,providerSymbols:Object.keys(providerSymbols),storage:"server"});
     if(p==="/api/auth/me"&&req.method==="GET"){
       const identity=await identify(dataDir,cookieToken(req));

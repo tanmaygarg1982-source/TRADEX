@@ -12,8 +12,14 @@ export const instruments = [
   ["SBIN","State Bank of India","Banking",812.4,798.6,17000000],
   ["BHARTIARTL","Bharti Airtel","Telecom",1568.2,1554.3,6420000],
   ["LT","Larsen & Toubro","Infra",3682.5,3640.1,3850000],
-  ["TATAMOTORS","Tata Motors","Auto",972.3,985.6,9340000]
+  ["TATAMOTORS","Tata Motors","Auto",972.3,985.6,9340000],
+  ["BTC-USD","Bitcoin","Crypto",46941,46120,14000],
+  ["ETH-USD","Ethereum","Crypto",1565,1530,170000],
+  ["SOL-USD","Solana","Crypto",143,139,1200000],
+  ["XRP-USD","XRP","Crypto",2.42,2.36,18000000]
 ].map(([symbol,name,sector,price,previous,volume])=>({symbol,name,sector,price,previous,volume}));
+export const cryptoInstruments=instruments.filter(x=>x.sector==="Crypto");
+export const isCrypto=symbol=>cryptoInstruments.some(x=>x.symbol===symbol);
 export const ranges = ["1D","1W","1M","3M","1Y"];
 export const counts = {"1D":75,"1W":5,"1M":22,"3M":63,"1Y":252};
 const round = n=>Math.round(n*100)/100;
@@ -75,6 +81,19 @@ export function ema(values,period){
   if(!values.length)return [];
   const k=2/(period+1), out=[values[0]];
   for(let i=1;i<values.length;i++)out.push(values[i]*k+out[i-1]*(1-k));
+  return out;
+}
+export function rsiSeries(bars,period=14){
+  const out=Array(bars.length).fill(null);
+  if(bars.length<=period)return out;
+  let gain=0,loss=0;
+  for(let i=1;i<=period;i++){const d=bars[i].close-bars[i-1].close;gain+=Math.max(0,d)/period;loss+=Math.max(0,-d)/period;}
+  const value=()=>loss===0?(gain===0?50:100):100-100/(1+gain/loss);
+  out[period]=value();
+  for(let i=period+1;i<bars.length;i++){
+    const d=bars[i].close-bars[i-1].close;
+    gain=(gain*(period-1)+Math.max(0,d))/period;loss=(loss*(period-1)+Math.max(0,-d))/period;out[i]=value();
+  }
   return out;
 }
 export function indicators(bars){

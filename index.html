@@ -10,6 +10,7 @@
   <script type="module" src="./app.js"></script>
 </head>
 <body>
+  <div class="scroll-progress" aria-hidden="true"></div>
   <svg xmlns="http://www.w3.org/2000/svg" class="icon-sprite" aria-hidden="true">
     <symbol id="i-brand" viewBox="0 0 24 24"><path d="M2 18 8 6l4 7 4-9 6 14h-5l-2-6-3 7-4-7-3 6z" fill="currentColor" stroke="none"/></symbol>
     <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
@@ -46,9 +47,12 @@
       <nav class="side-nav" aria-label="Workspace navigation">
         <a href="#overview" data-route="overview"><svg class="icon"><use href="#i-grid"/></svg>Overview</a>
         <a href="#markets" data-route="markets"><svg class="icon"><use href="#i-chart"/></svg>Market analysis</a>
+        <a href="#lab" data-route="lab"><svg class="icon"><use href="#i-layers"/></svg>Analysis lab</a>
         <a href="#forecast" data-route="forecast"><svg class="icon"><use href="#i-spark"/></svg>AI forecast</a>
+        <a href="#data" data-route="data"><svg class="icon"><use href="#i-chart"/></svg>Daily data</a>
         <a href="#journal" data-route="journal"><svg class="icon"><use href="#i-note"/></svg>Trade journal</a>
         <a href="#learn" data-route="learn"><svg class="icon"><use href="#i-book"/></svg>Learning desk</a>
+        <a href="#account" data-route="account"><svg class="icon"><use href="#i-shield"/></svg>Account</a>
       </nav>
       <div class="side-bottom">
         <a href="#settings" data-route="settings" class="side-settings"><svg class="icon"><use href="#i-settings"/></svg>Settings</a>
@@ -67,6 +71,11 @@
           <button class="icon-btn" id="alerts-open" aria-label="Manage price alerts" title="Price alerts"><svg class="icon"><use href="#i-bell"/></svg><span id="alert-dot" class="alert-dot" hidden></span></button>
         </div>
       </header>
+      <div class="market-tape" aria-label="Live crypto market ticker">
+        <span class="tape-label"><i></i> MARKET TAPE</span>
+        <div class="tape-window"><div id="tape-track" class="tape-track">Connecting to market feed…</div></div>
+        <button id="tape-pause" class="tape-pause" aria-label="Pause market ticker" aria-pressed="false">Ⅱ</button>
+      </div>
       <main id="main" tabindex="-1"></main>
       <footer class="app-footer"><span>TRADEX Pro · Research workspace</span><span>Educational use only. Not financial advice.</span></footer>
     </div>

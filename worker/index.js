@@ -1,7 +1,7 @@
 const workerKnown=new Set(instruments.map(x=>x.symbol));
 const workerHeaders={
   "X-Content-Type-Options":"nosniff","X-Frame-Options":"DENY","Referrer-Policy":"strict-origin-when-cross-origin",
-  "Content-Security-Policy":"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"
+  "Content-Security-Policy":"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.exchange.coinbase.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"
 };
 const workerJson=(status,data,cookie)=>new Response(JSON.stringify(data),{status,headers:{
   ...workerHeaders,"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store",...(cookie?{"Set-Cookie":cookie}:{})
@@ -39,13 +39,16 @@ async function workerLimit(db,req){
   return row.count<=12;
 }
 function workerSymbols(env){
-  let symbols=Object.fromEntries(instruments.filter(x=>x.sector!=="Index").map(x=>[x.symbol,x.symbol+":NSE"]));
+  let symbols=Object.fromEntries(instruments.filter(x=>!["Index","Crypto"].includes(x.sector)).map(x=>[x.symbol,x.symbol+":NSE"]));
   try{if(env.TWELVE_DATA_SYMBOLS)symbols={...symbols,...JSON.parse(env.TWELVE_DATA_SYMBOLS)};}catch{}
   return symbols;
 }
+const workerProviderCache=new Map();
 async function workerProvider(env,symbol,range){
   const mapping=workerSymbols(env);
   if(!env.TWELVE_DATA_API_KEY||typeof mapping[symbol]!=="string")throw Error("Provider is not configured for this instrument.");
+  const cacheKey=symbol+":"+range,old=workerProviderCache.get(cacheKey);
+  if(old&&Date.now()-old.time<300000)return old.data;
   async function series(interval,size){
     const url=new URL("https://api.twelvedata.com/time_series");
     for(const [k,v] of Object.entries({symbol:mapping[symbol],interval,outputsize:String(size),apikey:env.TWELVE_DATA_API_KEY}))url.searchParams.set(k,v);
@@ -58,7 +61,8 @@ async function workerProvider(env,symbol,range){
   const daily=await series("1day",300);
   if(daily.length<2)throw Error("Provider returned insufficient daily history.");
   const intraday=range==="1D"?await series("5min",75):[];
-  return {daily,intraday,source:"Twelve Data",asOf:daily.at(-1).date};
+  const data={daily,intraday,source:"Twelve Data",asOf:daily.at(-1).date};
+  workerProviderCache.set(cacheKey,{time:Date.now(),data});return data;
 }
 async function workerBody(req){
   if(Number(req.headers.get("Content-Length")||0)>1500000)throw Error("Request too large.");
@@ -67,6 +71,15 @@ async function workerBody(req){
 }
 async function workerFetch(req,env){
   const url=new URL(req.url),p=url.pathname,db=env.DB;
+  if(p==="/api/crypto/quotes"&&req.method==="GET"){
+    try{return workerJson(200,{quotes:await getCryptoQuotes()});}catch{return workerJson(502,{error:"Coinbase feed unavailable."});}
+  }
+  if(p==="/api/crypto/series"&&req.method==="GET"){
+    const range=url.searchParams.get("range")||"1M";
+    if(!ranges.includes(range))return workerJson(400,{error:"Invalid range."});
+    try{return workerJson(200,await getCryptoSeries(url.searchParams.get("symbol"),range));}
+    catch{return workerJson(502,{error:"Coinbase feed unavailable."});}
+  }
   if(p==="/api/health"&&req.method==="GET")return workerJson(200,{app:"TRADEX",providerConfigured:!!env.TWELVE_DATA_API_KEY,providerSymbols:Object.keys(workerSymbols(env)),storage:"server"});
   if(p==="/api/series"&&req.method==="GET"){
     const symbol=url.searchParams.get("symbol"),range=url.searchParams.get("range")||"1M",source=url.searchParams.get("source")||"demo";
@@ -133,7 +146,8 @@ async function workerFetch(req,env){
   }
   const asset=ASSETS[p==="/" ? "/index.html":p];
   if(!asset||!["GET","HEAD"].includes(req.method))return workerJson(404,{error:"Not found"});
-  return new Response(req.method==="HEAD"?null:asset.body,{headers:{...workerHeaders,"Content-Type":asset.type,"Cache-Control":"no-cache"}});
+  const body=asset.base64?Uint8Array.from(atob(asset.base64),c=>c.charCodeAt(0)):asset.body;
+  return new Response(req.method==="HEAD"?null:body,{headers:{...workerHeaders,"Content-Type":asset.type,"Cache-Control":asset.base64?"public, max-age=86400":"no-cache"}});
 }
 export default {async fetch(req,env){
   try{return await workerFetch(req,env);}catch{return workerJson(400,{error:"Request could not be completed."});}

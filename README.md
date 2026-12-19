@@ -1,6 +1,6 @@
 # TRADEX
 
-An interactive stock analytics dashboard with a responsive interface, technical indicators, a local forecasting model, a trade journal and optional account storage.
+A responsive market research workspace for Indian equities and digital assets, with live crypto charts, technical analysis, daily data entry and account storage.
 
 ## Run locally
 
@@ -14,18 +14,23 @@ Open http://127.0.0.1:3000. No dependency installation is required. Run the auto
 
 ## Features
 
-- Explore 14 instruments with candlestick and line charts, volume, moving averages and keyboard-accessible chart inspection.
+- Explore 18 instruments with candlestick and line charts, volume, moving averages, RSI, Bollinger bands, recent price levels and keyboard-accessible chart inspection.
+- View Coinbase Exchange crypto prices and 24-hour charts, refreshed every 30 seconds while the page is visible.
+- Record, edit, page through and export daily OHLCV observations. Analyze a saved dataset in Market analysis.
+- Explore illustrated candlestick patterns and use the hypothetical risk/reward calculator.
 - Manage a watchlist, price thresholds, notes and a paper-trade journal with profit and loss.
 - Inspect RSI, MACD, ATR, Bollinger bands and pivot levels.
 - View a ridge-regression forecast with walk-forward error measurements. Forecasts are estimates and do not execute trades.
-- Import daily OHLCV CSV files, export workspace data and choose a color theme.
+- Import daily OHLCV CSV files, export workspace data and choose from nine themes.
 - Register or sign in on the Node server to retain a workspace across browsers. Guest workspaces are stored on the server using an HTTP-only session cookie.
 
 ## Data sources
 
-The default prices and history are deterministic synthetic samples. They are suitable for exploring the interface and are not live market quotes. Alerts check the latest loaded price when the dashboard updates. They do not send background notifications.
+Crypto quotes and candles come from the public Coinbase Exchange endpoints. The browser may request public market data directly from Coinbase, with a server fallback. No account or API key is sent. Feed availability and rate limits can affect updates. Coinbase reference: https://docs.cdp.coinbase.com/api-reference/exchange-api/rest-api/products/get-product-candles
 
-For optional provider data, copy `.env.example` to `.env` and set `TWELVE_DATA_API_KEY`. Restart the server and choose Twelve Data in Settings. The key stays on the server. The default mapping uses NSE stock symbols. Index coverage and intraday access depend on your provider plan. Override symbols with a JSON object in `TWELVE_DATA_SYMBOLS`, using your provider's identifiers.
+Indian equity prices and indices use deterministic synthetic samples until a supported provider or your own daily data is selected. Alerts check the latest loaded price while the dashboard is open. They do not send background notifications.
+
+For optional equity provider data, copy `.env.example` to `.env` and set `TWELVE_DATA_API_KEY`. Restart the server and choose Twelve Data in Settings. The key stays on the server. The default mapping uses NSE stock symbols. Index coverage and intraday access depend on your provider plan. Override symbols with a JSON object in `TWELVE_DATA_SYMBOLS`, using your provider's identifiers. Configured watchlist and index data refresh in the background approximately every five minutes, subject to provider limits.
 
 Provider reference: https://support.twelvedata.com/en/articles/5203360-batch-api-requests
 
@@ -37,7 +42,7 @@ date,open,high,low,close,volume
 
 ## Hosting
 
-GitHub Pages serves the static dashboard. In that mode, workspace data stays in the current browser and server accounts and provider connections are unavailable. Open the Node server to use those features.
+GitHub Pages serves the static dashboard, including the public crypto feed. In that mode, workspace data stays in the current browser and server accounts and keyed equity provider connections are unavailable. Open the Node server or hosted Site to use those features.
 
 The project also includes a Cloudflare Worker build for Sites hosting with D1 workspace storage. Run `npm run build:worker` to produce `dist/`. The database schema is in `drizzle/`. The hosted provider key and optional symbol mapping are configured as server environment variables.
 
@@ -46,3 +51,5 @@ For a Sites deployment, copy `.openai/hosting.example.json` to `.openai/hosting.
 For a hosted server, set `HOST=0.0.0.0` and the platform's `PORT`. Put it behind HTTPS, set `PUBLIC_ORIGIN` to the exact public origin without a trailing slash, and set `COOKIE_SECURE=1`. Mount persistent storage and point `TRADEX_DATA_DIR` to it. The default data directory is `data/sessions`. Back up this directory securely. This file-based deployment is intended for a single server instance. Add a managed database, operational monitoring and appropriate abuse protection before a public production launch.
 
 TRADEX is an analytics and journaling tool. It does not connect to a broker or place orders.
+
+Manrope and IBM Plex Mono are self-hosted under the SIL Open Font License. License files are in `fonts/`.
